@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIPPIN - Water Intake Tracker | Terms & Privacy</title>
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/water.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0b2b3b 0%, #134b5f 50%, #06212e 100%);
+            color: #dceef5;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #0f3947;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(100, 180, 210, 0.25);
+        }
+
+        header {
+            background: linear-gradient(135deg, #083c4f 0%, #1a5d78 30%, #052d3a 100%);
+            color: #eaf6fc;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            border-bottom: 2px solid rgba(100, 180, 210, 0.4);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            filter: drop-shadow(0 4px 12px rgba(100, 180, 210, 0.5));
+            animation: gentleWave 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleWave {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #eaf6fc, #7cc8e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            color: #b3ddf5;
+        }
+
+        .developer-info {
+            background-color: rgba(0, 0, 0, 0.35);
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            margin-top: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 180, 210, 0.3);
+            color: #cae5f5;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background-color: #083c4f;
+            border-bottom: 1px solid rgba(100, 180, 210, 0.3);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 18px 28px;
+            background: none;
+            border: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #8bb9ce;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            color: #eaf6fc;
+            background-color: rgba(100, 180, 210, 0.08);
+        }
+
+        .tab-btn.active {
+            color: #7cc8e8;
+            border-bottom: 3px solid #7cc8e8;
+            background-color: #0f3947;
+        }
+
+        .content {
+            padding: 40px;
+            min-height: 600px;
+            background-color: #0f3947;
+            color: #cae5f5;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #eaf6fc;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(100, 180, 210, 0.4);
+        }
+
+        h3 {
+            color: #7cc8e8;
+            font-size: 1.5rem;
+            margin: 30px 0 15px;
+        }
+
+        h4 {
+            color: #a3d5ef;
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: #c2dfef;
+        }
+
+        ul,
+        ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: #c2dfef;
+        }
+
+        .highlight-box {
+            background-color: rgba(8, 60, 79, 0.45);
+            border-left: 4px solid #7cc8e8;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            color: #cae5f5;
+        }
+
+        .warning-box {
+            background-color: rgba(50, 30, 30, 0.35);
+            border-left: 4px solid #e0a25b;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+            color: #cae5f5;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #083c4f 0%, #0f3947 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid rgba(100, 180, 210, 0.35);
+        }
+
+        .contact-card h3 {
+            color: #eaf6fc;
+            margin-top: 0;
+        }
+
+        .email-link {
+            display: inline-block;
+            background-color: #7cc8e8;
+            color: #083c4f;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .email-link:hover {
+            background-color: #5daed4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(100, 180, 210, 0.4);
+            color: #052d3a;
+        }
+
+        .last-updated {
+            text-align: center;
+            padding: 20px;
+            color: #8bb9ce;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(100, 180, 210, 0.3);
+            background-color: #083c4f;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .app-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .app-feature {
+            flex: 1;
+            min-width: 250px;
+            background-color: rgba(8, 60, 79, 0.4);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 180, 210, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #7cc8e8;
+        }
+
+        .app-feature h4 {
+            color: #eaf6fc;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8bb9ce;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid rgba(100, 180, 210, 0.3);
+            background-color: #083c4f;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-btn {
+                padding: 15px 18px;
+                flex: 1;
+                min-width: 130px;
+                font-size: 0.95rem;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #7cc8e8;
+            color: #083c4f;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: none;
+        }
+
+        .print-btn:hover {
+            background-color: #5daed4;
+            transform: scale(1.1);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background-color: #1a5d78;
+            color: #eaf6fc;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid rgba(100, 180, 210, 0.4);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: #237194;
+            transform: scale(1.1);
+        }
+
+        strong {
+            color: #eaf6fc;
+        }
+
+        a {
+            color: #7cc8e8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #a3ddf8;
+        }
+
+        .group-decision-badge {
+            display: inline-block;
+            background-color: rgba(100, 180, 210, 0.2);
+            color: #7cc8e8;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-left: 10px;
+            border: 1px solid rgba(100, 180, 210, 0.4);
+            letter-spacing: 0.5px;
+        }
+
+        .developer-info strong {
+            color: #9fd6f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">💧</div>
+                <div>
+                    <h1>SIPPIN <span class="group-decision-badge">Group Decision Ready</span></h1>
+                    <div class="subtitle">Water Intake Tracker & Hydration Log — Terms & Google Compliant Privacy Policy</div>
+                </div>
+            </div>
+            <div class="developer-info">
+                <strong>Developer:</strong> kivulideveloper | <strong>Package:</strong> com.sippin.sippin | <strong>Support:</strong> kivulideveloperemail@gmail.com
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="terms">Terms of Service</button>
+            <button class="tab-btn" data-tab="privacy">Privacy Policy (Google Compliant)</button>
+            <button class="tab-btn" data-tab="data">Data Safety</button>
+            <button class="tab-btn" data-tab="app">About SIPPIN</button>
+            <button class="tab-btn" data-tab="contact">Contact Developer</button>
+        </div>
+
+        <div class="content">
+            <!-- Terms of Service Tab -->
+            <div id="terms" class="tab-content active">
+                <h2>Terms of Service</h2>
+                <div class="last-updated">Last Updated: May 7, 2026 (Group Revision)</div>
+
+                <p><strong>These Terms of Service apply to the SIPPIN mobile application (package: com.sippin.sippin), published on Google Play by kivulideveloper. Approved by group consensus for compliance and clarity.</strong></p>
+
+                <h3>1. Acceptance of Terms</h3>
+                <p>By downloading, installing, or using the SIPPIN app ("App"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the App. This agreement is effective as of the date of first use.</p>
+
+                <h3>2. Description of Service</h3>
+                <p>SIPPIN is a water intake tracking application that helps you record daily water consumption, set personalized hydration goals, and maintain healthy drinking habits. Core features include:</p>
+                <ul>
+                    <li>Quick logging of water intake (ounces, milliliters, cups, or custom units)</li>
+                    <li>Personalized daily hydration goals based on your profile and activity level</li>
+                    <li>Visual progress tracking and hydration history</li>
+                    <li>Smart reminders to drink water throughout the day</li>
+                    <li>Weekly and monthly hydration statistics</li>
+                    <li>Option to share your hydration achievements with friends</li>
+                    <li>Secure cloud backup of your water logs</li>
+                </ul>
+
+                <h3>3. Health & Wellness Disclaimer</h3>
+                <div class="warning-box">
+                    <strong>Important Disclaimer:</strong>
+                    <ul>
+                        <li>SIPPIN is a <strong>hydration tracking tool</strong> only. It does not provide medical advice, diagnosis, or treatment.</li>
+                        <li>Daily water intake recommendations are general estimates and may not be suitable for everyone. Individual hydration needs vary based on health conditions, climate, physical activity, and other factors.</li>
+                        <li>Always consult a qualified healthcare professional for personalized hydration advice, especially if you have kidney issues, heart conditions, or are pregnant/nursing.</li>
+                        <li>Do not disregard professional medical advice because of any information or reminders provided by the App.</li>
+                    </ul>
+                </div>
+
+                <h3>4. User Accounts and Data</h3>
+                <ul>
+                    <li>You are responsible for maintaining account confidentiality and all activities under your account.</li>
+                    <li>Provide accurate, current, and complete information during registration.</li>
+                    <li>You retain full ownership of all water intake logs, custom goals, and hydration data you create.</li>
+                    <li>Data is stored locally on your device and optionally synced to secure, encrypted cloud storage.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <strong>Data Backup:</strong> Enable cloud sync to preserve your hydration history and goals. Without sync, uninstalling may result in permanent loss of your water intake records.
+                </div>
+
+                <h3>5. Acceptable Use Policy</h3>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the App for any unlawful, fraudulent, or harmful purpose</li>
+                    <li>Attempt to reverse engineer, decompile, or modify the App's source code</li>
+                    <li>Share your account credentials with others or allow unauthorized access</li>
+                    <li>Upload, post, or transmit content that is abusive, offensive, defamatory, or violates others' rights</li>
+                    <li>Use the App to harass, threaten, or harm anyone</li>
+                    <li>Interfere with the App's operation or security features</li>
+                    <li>Use automated bots or scrapers to extract data from the App</li>
+                </ul>
+
+                <h3>6. Responsibility & Safety</h3>
+                <ul>
+                    <li>You acknowledge that building healthy hydration habits requires personal effort and consistency. The App is a tool, not a guarantee of results.</li>
+                    <li>You assume all risks associated with applying hydration recommendations to your personal life.</li>
+                    <li>If you experience any adverse health symptoms, stop using the App and consult a medical professional.</li>
+                </ul>
+
+                <h3>7. User-Generated Content</h3>
+                <ul>
+                    <li>You retain full intellectual property ownership of water intake logs, custom reminders, and any notes you create.</li>
+                    <li>You grant SIPPIN a limited, non-exclusive, royalty-free license to store and display your content solely to provide the service (including sharing features you initiate).</li>
+                    <li>We reserve the right to remove content that violates these terms or is deemed harmful to others.</li>
+                </ul>
+
+                <h3>8. Subscriptions & Payments (if applicable)</h3>
+                <ul>
+                    <li>Some premium features (e.g., advanced statistics, expanded sharing, custom reminder sounds) may require a paid subscription.</li>
+                    <li>Subscriptions auto-renew unless canceled at least 24 hours before the renewal date.</li>
+                    <li>All payments are processed through Google Play Store; refunds follow Google Play Store policies.</li>
+                    <li>Price changes will be communicated in advance.</li>
+                </ul>
+
+                <h3>9. Intellectual Property</h3>
+                <ul>
+                    <li>The App (code, design, branding, and proprietary features) is owned by kivulideveloper.</li>
+                    <li>Your personal hydration logs and custom goals remain your exclusive property.</li>
+                    <li>You may not reproduce, distribute, or create derivative works from App content without explicit written permission.</li>
+                </ul>
+
+                <h3>10. Third-Party Services</h3>
+                <p>The App may integrate with third-party services (analytics, cloud storage, authentication). Use of such services is subject to their respective terms and privacy policies. We are not responsible for third-party practices.</p>
+
+                <h3>11. Disclaimer of Warranties</h3>
+                <p>The App is provided "AS IS" and "AS AVAILABLE" without warranties of any kind, express or implied. We do not guarantee that the App will be error-free, uninterrupted, or that hydration calculations will be perfectly accurate for every individual.</p>
+
+                <h3>12. Limitation of Liability</h3>
+                <p>To the maximum extent permitted by applicable law, kivulideveloper shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including health issues, loss of data, or loss of hydration records, arising from use of the App.</p>
+
+                <h3>13. Indemnification</h3>
+                <p>You agree to indemnify, defend, and hold harmless kivulideveloper from any claims, damages, or expenses arising from your misuse of the App, violation of these terms, or reliance on App information for medical decisions.</p>
+
+                <h3>14. Changes to Terms</h3>
+                <p>We may update these terms periodically to reflect changes in our practices or legal requirements. We will notify users of material changes via in-app notice or email. Continued use after changes constitutes acceptance of the revised terms.</p>
+
+                <h3>15. Termination</h3>
+                <p>You may delete your account and discontinue use at any time. We may suspend or terminate accounts that violate these terms, with or without prior notice.</p>
+
+                <h3>16. Governing Law & Dispute Resolution</h3>
+                <p>These terms are governed by applicable laws. Any disputes shall first be attempted to be resolved through informal negotiation before resorting to formal legal processes.</p>
+
+                <h3>17. Contact Information</h3>
+                <p>For questions about these Terms: <strong>Email:</strong> <a href="mailto:kivulideveloperemail@gmail.com">kivulideveloperemail@gmail.com</a></p>
+            </div>
+
+            <!-- Privacy Policy Tab - Google Compliant -->
+            <div id="privacy" class="tab-content">
+                <h2>Privacy Policy – Google Play Compliant</h2>
+                <div class="last-updated">Last Updated: May 7, 2026 (Group Revision for Full Google Compliance)</div>
+
+                <p><strong>This Privacy Policy applies to SIPPIN (package: com.sippin.sippin), developed by kivulideveloper. It is designed to fully comply with Google Play's Data Safety requirements, GDPR, CCPA, and other applicable privacy regulations.</strong></p>
+
+                <div class="highlight-box">
+                    <strong>🔒 Privacy Commitment:</strong> We are committed to transparency and user control. This policy clearly explains what data we collect, why we collect it, how it is used, shared, and protected, and your rights regarding your personal information. Your hydration logs and health-related data belong to you.
+                </div>
+
+                <h3>Developer & Data Controller Information</h3>
+                <ul>
+                    <li><strong>Developer Name:</strong> kivulideveloper</li>
+                    <li><strong>App Package:</strong> com.sippin.sippin</li>
+                    <li><strong>Data Controller:</strong> kivulideveloper</li>
+                    <li><strong>Privacy Inquiries Email:</strong> <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a></li>
+                    <li><strong>General Support:</strong> <a href="mailto:kivulideveloperemail@gmail.com">kivulideveloperemail@gmail.com</a></li>
+                    <li><strong>Data Protection Officer (DPO) Contact:</strong> Available via privacy email above</li>
+                </ul>
+
+                <h3>1. Data Collection Summary (Google Data Safety Section Alignment)</h3>
+                <p>We collect the following types of data, as declared in Google Play's Data Safety section:</p>
+
+                <h4>1.1 Personal Information (User-Provided)</h4>
+                <ul>
+                    <li><strong>Account Information:</strong> Name, email address, username (passwords are encrypted and never stored in plain text). <em>Purpose: Account creation and authentication.</em></li>
+                    <li><strong>Profile Data (Optional):</strong> Age, weight, activity level, preferred units (oz/ml/cups). <em>Purpose: Personalize daily hydration goals and improve accuracy.</em></li>
+                    <li><strong>Hydration & Intake Data:</strong> Water consumption logs, custom drink types, daily intake amounts, goal progress. <em>Purpose: Core app functionality; stored locally and optionally in encrypted cloud backup.</em></li>
+                    <li><strong>Reminders & Preferences:</strong> Reminder frequency, quiet hours, notification settings. <em>Purpose: Deliver personalized drink reminders.</em></li>
+                </ul>
+
+                <h4>1.2 Automatically Collected Information</h4>
+                <ul>
+                    <li><strong>Device & App Activity:</strong> Device model, OS version, unique device identifiers, feature interactions, time spent in app. <em>Purpose: Analytics, app improvement, crash diagnostics.</em></li>
+                    <li><strong>Crash Logs & Performance Data:</strong> IP address (temporarily), crash traces, performance metrics. <em>Purpose: App stability and bug fixing.</em></li>
+                </ul>
+
+                <h4>1.3 Data from Third Parties</h4>
+                <ul>
+                    <li><strong>Google Sign-In:</strong> If you authenticate via Google, we receive basic profile data (name, email, profile picture) with your explicit permission. <em>Purpose: Simplified authentication.</em></li>
+                </ul>
+
+                <h3>2. How We Use Your Information (Detailed)</h3>
+                <ul>
+                    <li><strong>App Functionality:</strong> To provide core features — logging water intake, tracking daily progress, calculating personalized goals, and sending reminders.</li>
+                    <li><strong>Personalization:</strong> To adjust hydration targets based on your profile and activity level; to suggest optimal drinking patterns.</li>
+                    <li><strong>Analytics & Improvement:</strong> Aggregated, anonymized usage data helps us understand feature popularity and improve app stability and user experience.</li>
+                    <li><strong>Communication:</strong> To send optional drink reminders and feature announcements.</li>
+                    <li><strong>Security & Compliance:</strong> To detect, prevent, and address fraud, abuse, and technical issues; to comply with legal obligations.</li>
+                </ul>
+
+                <h3>3. Data Sharing & Disclosure</h3>
+                <p><strong>We do NOT sell, rent, or trade your personal data or health-related information with third parties for their marketing purposes.</strong> Sharing is limited to:</p>
+                <ul>
+                    <li><strong>With Your Consent:</strong> When you choose to share hydration achievements or logs with friends via the App's sharing features.</li>
+                    <li><strong>Service Providers:</strong> Trusted third parties (e.g., Firebase for analytics, secure cloud storage) who process data on our behalf under strict contractual confidentiality agreements. They are prohibited from using your data for any other purpose.</li>
+                    <li><strong>Legal Obligations:</strong> To comply with applicable laws, regulations, legal processes, or enforceable governmental requests; to protect the rights, property, or safety of kivulideveloper, our users, or the public.</li>
+                    <li><strong>Business Transfers:</strong> In connection with a merger, acquisition, or sale of assets, user data may be transferred, provided the acquiring entity agrees to this Privacy Policy.</li>
+                </ul>
+
+                <h3>4. Data Storage, Security & Transfers</h3>
+                <ul>
+                    <li><strong>Encryption:</strong> All data in transit is encrypted using TLS (Transport Layer Security). Data at rest on our servers is encrypted using AES-256.</li>
+                    <li><strong>Local Storage:</strong> Hydration logs, goals, and settings are primarily stored locally on your device. You control cloud backup.</li>
+                    <li><strong>Cloud Sync (Optional):</strong> If enabled, data is synced to secure, encrypted cloud servers with industry-standard protection. You can disable sync at any time.</li>
+                    <li><strong>International Transfers:</strong> Your data may be processed in countries outside your residence. We ensure appropriate safeguards (e.g., Standard Contractual Clauses) are in place for such transfers, in compliance with GDPR and other laws.</li>
+                </ul>
+
+                <h3>5. Data Retention & Deletion</h3>
+                <ul>
+                    <li><strong>Active Accounts:</strong> We retain your personal data as long as your account is active or as needed to provide services.</li>
+                    <li><strong>Account Deletion:</strong> Upon account deletion request, personal data including hydration history is erased from our systems within 90 days. Some anonymized, aggregated data may be retained indefinitely for analytics.</li>
+                    <li><strong>Backups:</strong> Temporary backup copies are automatically purged within 30 days.</li>
+                    <li><strong>Inactive Accounts:</strong> Accounts inactive for 24 months may be permanently deleted after notification.</li>
+                </ul>
+
+                <h3>6. Your Privacy Rights (GDPR, CCPA, and Beyond)</h3>
+                <p>Depending on your jurisdiction, you have the following rights:</p>
+                <ul>
+                    <li><strong>Right to Access:</strong> Request a copy of your personal data, including your full hydration history and goals.</li>
+                    <li><strong>Right to Rectification:</strong> Correct inaccurate or incomplete data.</li>
+                    <li><strong>Right to Erasure (Right to be Forgotten):</strong> Request deletion of your personal data and water intake records.</li>
+                    <li><strong>Right to Data Portability:</strong> Export your hydration logs and statistics in a structured, machine-readable format (JSON/CSV).</li>
+                    <li><strong>Right to Object/Restrict Processing:</strong> Object to or restrict certain types of processing.</li>
+                    <li><strong>Right to Withdraw Consent:</strong> Withdraw consent for notifications, analytics, or other optional processing at any time.</li>
+                    <li><strong>CCPA Rights (California):</strong> Right to know what personal information is collected, right to delete, right to opt-out of sale (we do not sell data), right to non-discrimination for exercising rights.</li>
+                </ul>
+                <p><strong>To exercise any of these rights, contact:</strong> <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a>. We will respond within 30 days (or as required by law). We may need to verify your identity before processing certain requests.</p>
+
+                <h3>7. Children's Privacy</h3>
+                <p>SIPPIN is intended for users aged 13 and older. We do not knowingly collect personal data from children under 13. If we become aware that a child under 13 has provided us with personal information, we will delete it immediately. Parents/guardians who believe their child has provided data should contact us at <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a>.</p>
+
+                <h3>8. Legal Basis for Processing (GDPR)</h3>
+                <p>For users in the European Economic Area (EEA) and UK, our legal basis for processing your personal data includes:</p>
+                <ul>
+                    <li><strong>Consent:</strong> For optional features, notifications, and analytics.</li>
+                    <li><strong>Performance of a Contract:</strong> To provide the core services you request (hydration tracking).</li>
+                    <li><strong>Legitimate Interests:</strong> For app improvement, security, and fraud prevention, provided these interests are not overridden by your data protection rights.</li>
+                </ul>
+
+                <h3>9. Changes to This Privacy Policy</h3>
+                <p>We will notify users of any material changes to this Privacy Policy via in-app notice, email (if available), or a prominent notice. The "Last Updated" date will be revised. Continued use after changes indicates your acknowledgment and acceptance. We recommend reviewing this policy periodically.</p>
+
+                <h3>10. Contact & Complaints</h3>
+                <div class="contact-card">
+                    <h4>Privacy Office</h4>
+                    <p><strong>Primary Contact:</strong> <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a></p>
+                    <p><strong>General Support:</strong> <a href="mailto:kivulideveloperemail@gmail.com">kivulideveloperemail@gmail.com</a></p>
+                    <p>We respond to privacy inquiries within 30 calendar days.</p>
+                    <p style="margin-top: 15px;"><strong>Supervisory Authority:</strong> If you are in the EEA/UK and believe we have not addressed your concern, you have the right to lodge a complaint with your local data protection supervisory authority.</p>
+                </div>
+            </div>
+
+            <!-- Data Safety Tab -->
+            <div id="data" class="tab-content">
+                <h2>Data Safety Information – Google Play Compliance</h2>
+                <div class="last-updated">Last Updated: May 7, 2026 (Group Review)</div>
+
+                <p><strong>SIPPIN (com.sippin.sippin) fully complies with Google Play's Data Safety section requirements. This summary provides transparency about data collection, sharing, and security practices for this water intake tracker app.</strong></p>
+
+                <h3>Data Collection Summary (As Declared in Play Console)</h3>
+                <div class="app-info">
+                    <div class="app-feature">
+                        <div class="feature-icon">💧</div>
+                        <h4>Personal & Hydration Data</h4>
+                        <ul>
+                            <li>Email address, name, user ID</li>
+                            <li>Water intake logs & amounts</li>
+                            <li>Custom goals & reminder settings</li>
+                            <li><em>Collection: User-provided</em></li>
+                        </ul>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">📊</div>
+                        <h4>App Activity & Interactions</h4>
+                        <ul>
+                            <li>Feature usage & navigation patterns</li>
+                            <li>Logging frequency & intake patterns</li>
+                            <li>Sharing activity (when you share achievements)</li>
+                            <li><em>Collection: Automatic</em></li>
+                        </ul>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">🔧</div>
+                        <h4>Device & Diagnostics</h4>
+                        <ul>
+                            <li>Crash logs, performance data</li>
+                            <li>Device model, OS version</li>
+                            <li>Anonymous usage statistics</li>
+                            <li><em>Collection: Automatic</em></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>Data Usage Purposes (Aligned with Data Safety)</h3>
+                <ul>
+                    <li><strong>App Functionality (Required):</strong> Track water intake, manage goals, send reminders, authenticate users.</li>
+                    <li><strong>Personalization (Optional):</strong> Adjust hydration targets based on profile and activity level.</li>
+                    <li><strong>Analytics (Optional):</strong> Improve app stability, performance, and user experience using anonymized data.</li>
+                    <li><strong>Developer Communications (Optional):</strong> Feature updates and optional notifications.</li>
+                </ul>
+
+                <h3>Data Sharing Practices</h3>
+                <div class="highlight-box">
+                    <strong>Data Sharing Declaration:</strong>
+                    <ul>
+                        <li><strong>User Personal Information:</strong> NOT shared with third parties.</li>
+                        <li><strong>Anonymized Analytics:</strong> Shared with Firebase (data processor) for app improvement under strict agreements.</li>
+                        <li><strong>Data Types Shared:</strong> App activity, app info and performance, device or other IDs (all anonymized).</li>
+                        <li><strong>Purpose:</strong> Analytics, crash reporting.</li>
+                        <li><strong>User-Initiated Sharing:</strong> When you share hydration achievements with friends, only the content you select is shared.</li>
+                    </ul>
+                </div>
+
+                <h3>Security Practices (Verified)</h3>
+                <ul>
+                    <li>✅ Data encrypted in transit using TLS</li>
+                    <li>✅ Data encrypted at rest using AES-256</li>
+                    <li>✅ No plaintext password storage (hashed & salted)</li>
+                    <li>✅ Regular security vulnerability assessments</li>
+                    <li>✅ Data access limited to essential personnel</li>
+                </ul>
+
+                <h3>User Control & Choice</h3>
+                <ul>
+                    <li>✅ Delete account anytime → data removal initiated within 24hrs, complete within 90 days</li>
+                    <li>✅ Export all hydration logs and statistics in portable format (JSON/CSV)</li>
+                    <li>✅ Opt out of analytics collection (Settings → Privacy)</li>
+                    <li>✅ Opt out of reminders and notifications (Settings → Notifications)</li>
+                    <li>✅ Manage device permissions via Android Settings</li>
+                    <li>✅ Control sharing settings per achievement</li>
+                </ul>
+
+                <h3>Data Retention Schedule</h3>
+                <ul>
+                    <li><strong>Active accounts:</strong> Data stored as long as account is active.</li>
+                    <li><strong>Deleted accounts:</strong> Complete erasure within 90 days.</li>
+                    <li><strong>Backups:</strong> Temporary copies automatically removed within 30 days.</li>
+                    <li><strong>Anonymized Analytics:</strong> May be retained for up to 26 months for trend analysis.</li>
+                </ul>
+
+                <h3>Age Restrictions</h3>
+                <div class="warning-box">
+                    <strong>Age Requirement: 13+ only.</strong> We do not knowingly collect data from children under 13. If you believe a child's data is present, contact <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a> immediately for prompt deletion.
+                </div>
+
+                <h3>Compliance Certifications</h3>
+                <ul>
+                    <li>✅ Google Play Data Safety (Fully Compliant)</li>
+                    <li>✅ GDPR (EU) – Lawful basis documented</li>
+                    <li>✅ CCPA (California) – Rights enforceable</li>
+                    <li>✅ COPPA (Children's Online Privacy Protection) – Age-gating</li>
+                </ul>
+
+                <p><strong>Privacy or data questions?</strong> Email <a href="mailto:kivuliprivacy@gmail.com">kivuliprivacy@gmail.com</a> — we respond promptly.</p>
+            </div>
+
+            <!-- About SIPPIN Tab -->
+            <div id="app" class="tab-content">
+                <h2>About SIPPIN – Water Intake Tracker</h2>
+                <p><strong>SIPPIN</strong> (package: com.sippin.sippin) is your smart hydration companion — a simple yet powerful app to log every sip, meet daily water goals, and build a healthy drinking routine. Whether you're an athlete, a busy professional, or simply trying to drink more water, SIPPIN keeps you on track with gentle reminders and clear progress visuals.</p>
+
+                <div class="app-info">
+                    <div class="app-feature">
+                        <div class="feature-icon">💧</div>
+                        <h4>Quick Logging</h4>
+                        <p>Log water intake with a single tap. Customize cup sizes, ounces, milliliters, or even your favorite water bottle volume.</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">🎯</div>
+                        <h4>Personalized Goals</h4>
+                        <p>Daily hydration targets calculated based on your profile, weight, and activity level. Adjust manually anytime.</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">⏰</div>
+                        <h4>Smart Reminders</h4>
+                        <p>Gentle nudges to drink water at intervals that work for you. Set quiet hours to avoid interruptions at night.</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">📈</div>
+                        <h4>Hydration Insights</h4>
+                        <p>Weekly and monthly charts showing your intake trends, average consumption, and streak history.</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">🔗</div>
+                        <h4>Share Achievements</h4>
+                        <p>Celebrate milestones with friends. Share your daily goal completion or 7-day streak in a single tap.</p>
+                    </div>
+                    <div class="app-feature">
+                        <div class="feature-icon">☁️</div>
+                        <h4>Cloud Backup</h4>
+                        <p>Securely sync your hydration history across devices. Your data is encrypted and always accessible.</p>
+                    </div>
+                </div>
+
+                <h3>Why SIPPIN?</h3>
+                <ul>
+                    <li><strong>Zero clutter:</strong> Log water in seconds. No complex forms, just a quick tap.</li>
+                    <li><strong>Privacy-first:</strong> Your hydration data stays private. Never sold, never shared without your permission.</li>
+                    <li><strong>Works offline:</strong> Log water anytime, even without an internet connection. Data syncs when you're back online.</li>
+                    <li><strong>Google Compliant:</strong> Meets all Google Play and global privacy standards.</li>
+                </ul>
+
+                <h3>Who is SIPPIN for?</h3>
+                <ul>
+                    <li>Anyone wanting to drink more water consistently.</li>
+                    <li>Fitness enthusiasts tracking hydration alongside workouts.</li>
+                    <li>People with health conditions that require careful fluid intake monitoring (as a supplementary tool).</li>
+                    <li>Anyone who simply forgets to drink water during a busy day.</li>
+                </ul>
+
+                <h3>Platform & Availability</h3>
+                <div class="highlight-box">
+                    <p><strong>Platform:</strong> Android (Google Play Store)</p>
+                    <p><strong>Package Name:</strong> com.sippin.sippin</p>
+                    <p><strong>Min. OS:</strong> Android 6.0 (Marshmallow) and above</p>
+                    <p><strong>Languages:</strong> English (more coming soon)</p>
+                    <p><strong>Permissions:</strong> Notifications (for reminders), Internet (for sync)</p>
+                </div>
+            </div>
+
+            <!-- Contact Tab -->
+            <div id="contact" class="tab-content">
+                <h2>Contact the Developer – Group Decision Ready</h2>
+
+                <div class="contact-card">
+                    <h3>SIPPIN Development Team</h3>
+                    <p>Building SIPPIN to make hydration tracking effortless, private, and truly helpful for everyone.</p>
+
+                    <div style="margin: 25px 0;">
+                        <h4>📧 General Support & Feedback:</h4>
+                        <a href="mailto:kivulideveloperemail@gmail.com" class="email-link">kivulideveloperemail@gmail.com</a>
+                        <h4 style="margin-top: 20px;">🔐 Privacy & Data Requests (GDPR/CCPA):</h4>
+                        <a href="mailto:kivuliprivacy@gmail.com" class="email-link" style="background-color:#1a5d78; color:#eaf6fc;">kivuliprivacy@gmail.com</a>
+                    </div>
+                    <p>We read every message. Your hydration, your data, your health — all respected.</p>
+                </div>
+
+                <h3>📋 What to Include for Faster Help</h3>
+                <ul>
+                    <li><strong>Subject Line Prefix:</strong> [Bug] / [Feature] / [Privacy] / [Support] / [Account] / [Data Export]</li>
+                    <li><strong>Device Model & Android Version:</strong> e.g., Galaxy S24, Android 14</li>
+                    <li><strong>App Version:</strong> Find in SIPPIN → Settings → About</li>
+                    <li><strong>Detailed Description:</strong> Steps to reproduce (if reporting a bug)</li>
+                    <li><strong>Screenshots/Recordings:</strong> Optional, but very helpful</li>
+                </ul>
+
+                <h3>Common Inquiries</h3>
+                <ul>
+                    <li><strong>Bug reports:</strong> Crashes, reminder issues, logging errors, sync problems.</li>
+                    <li><strong>Feature ideas:</strong> New drink types, widget support, dark mode, integration with fitness apps.</li>
+                    <li><strong>Account deletion:</strong> Send request from your registered email; processed within 48 hours.</li>
+                    <li><strong>Subscription/Refunds:</strong> Handled directly via Google Play Store per their policies.</li>
+                    <li><strong>Data export:</strong> Request a full export of your hydration logs and statistics.</li>
+                </ul>
+
+                <h3>⏱️ Response Times (Business Days)</h3>
+                <ul>
+                    <li>Critical bugs/outages: 24-48 hours</li>
+                    <li>General support & questions: 2-4 business days</li>
+                    <li>Privacy rights requests (GDPR/CCPA): within 30 calendar days</li>
+                    <li>Account deletion confirmation: within 48 hours</li>
+                    <li>Data export requests: within 5 business days</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>⚠️ IMPORTANT — Health Disclaimer Reminder:</strong> SIPPIN is a hydration tracking tool, not a medical device. For medical emergencies or health concerns, contact your healthcare provider immediately. Do not rely solely on App recommendations for managing health conditions.
+                </div>
+
+                <h3>Business & Media Inquiries</h3>
+                <p>For partnerships, press, or media: <a href="mailto:kivulideveloperemail@gmail.com">kivulideveloperemail@gmail.com</a> with subject "Business Inquiry — SIPPIN".</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 kivulideveloper. All rights reserved. | Group Approved for Google Play Submission</p>
+            <p>SIPPIN (com.sippin.sippin) — Water Intake Tracker App on Google Play. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+            <p>Firebase is a trademark of Google LLC. All other trademarks are property of their respective owners.</p>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #8bb9ce; border-top: 1px solid rgba(100,180,210,0.3); padding-top: 15px;">
+                <strong>Disclaimer:</strong> SIPPIN is a hydration tracking tool only. It does not provide medical advice. Always consult a healthcare professional for personalized hydration recommendations.
+            </p>
+        </footer>
+    </div>
+
+    <button class="print-btn" aria-label="Print this page" title="Print this page">🖨️</button>
+    <button class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+
+    <script>
+        // Tab switching with URL hash support
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                activateTab(tabId);
+            });
+        });
+
+        function activateTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            const targetBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            const targetContent = document.getElementById(tabId);
+
+            if (targetBtn && targetContent) {
+                targetBtn.classList.add('active');
+                targetContent.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.pushState(null, null, `#${tabId}`);
+            }
+        }
+
+        // Print functionality
+        document.querySelector('.print-btn').addEventListener('click', () => {
+            window.print();
+        });
+
+        // Back to top button
+        const backBtn = document.querySelector('.back-to-top');
+        backBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+
+        // Initialize page based on URL hash or default
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (['terms', 'privacy', 'data', 'app', 'contact'].includes(hash)) {
+                activateTab(hash);
+            }
+            // Update copyright year dynamically
+            document.querySelector('footer p:first-child').innerHTML =
+                `© ${new Date().getFullYear()} kivulideveloper. All rights reserved. | Group Approved for Google Play Submission`;
+        });
+
+        // Handle browser back/forward
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.substring(1) || 'terms';
+            if (['terms', 'privacy', 'data', 'app', 'contact'].includes(hash)) {
+                activateTab(hash);
+            }
+        });
+
+        // Print preparation
+        window.addEventListener('beforeprint', () => {
+            document.querySelector('.print-btn').style.display = 'none';
+            document.querySelector('.back-to-top').style.display = 'none';
+        });
+
+        window.addEventListener('afterprint', () => {
+            document.querySelector('.print-btn').style.display = 'flex';
+            document.querySelector('.back-to-top').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
